@@ -1,0 +1,8 @@
+[package]
+name = "my-app"
+version = "0.1.0"
+description = ""
+authors = []
+license = "UNLICENSED"
+
+[dependencies]

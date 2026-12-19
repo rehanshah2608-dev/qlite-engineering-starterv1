@@ -1,0 +1,14 @@
+{
+  "name": "@qlite/qpm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts",
+    "./index": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "dev": "tsx src/cli.ts"
+  }
+}

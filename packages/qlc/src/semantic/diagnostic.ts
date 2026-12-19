@@ -1,0 +1,2 @@
+export type SemanticDiagnosticCode = "S001" | "S002" | "S003" | "S004" | "S005" | "S006" | "S007" | "S008";
+export interface SemanticDiagnostic { code: SemanticDiagnosticCode; message: string; line: number; column: number; severity: "error"; }

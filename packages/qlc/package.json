@@ -1,0 +1,20 @@
+{
+  "name": "@qlite/qlc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./lexer": "./src/lexer/index.ts",
+    "./parser": "./src/parser/index.ts",
+    "./ast": "./src/ast/index.ts",
+    "./semantic": "./src/semantic/index.ts",
+    "./ir": "./src/ir/index.ts",
+    "./optimizer": "./src/optimizer/index.ts",
+    "./bytecode": "./src/bytecode/index.ts",
+    "./vm": "./src/vm/index.ts",
+    "./runtime": "./src/runtime/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts"
+  }
+}

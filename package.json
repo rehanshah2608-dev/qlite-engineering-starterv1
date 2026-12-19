@@ -1,0 +1,19 @@
+{
+  "name": "qlite-engineering",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Q-Lite language toolchain workspace",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @qlite/qlt",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}
