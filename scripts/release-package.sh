@@ -17,24 +17,33 @@ printf '\nRunning release smoke checks before packaging...\n'
 bash scripts/release-smoke.sh
 
 mkdir -p dist
+
 ARCHIVE="dist/qlite-${VERSION}-source.tar.gz"
 CHECKSUM="${ARCHIVE}.sha256"
+PACKAGE_DIR="qlite-${VERSION}"
+
 rm -f "$ARCHIVE" "$CHECKSUM"
 
-# Package one top-level project directory; omit local dependencies, VCS metadata, and dist.
-PARENT="$(dirname "$ROOT")"
-BASE="$(basename "$ROOT")"
-(
-  cd "$PARENT"
-  tar -czf "$ROOT/$ARCHIVE" \
-    --exclude="$BASE/.git" \
-    --exclude="$BASE/node_modules" \
-    --exclude="$BASE/dist" \
-    --exclude="$BASE/*/node_modules" \
-    --exclude="$BASE/*/.git" \
-    "$BASE"
-)
+STAGE="$(mktemp -d "$ROOT/dist/.qlite-package.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
+
+mkdir -p "$STAGE/$PACKAGE_DIR"
+
+printf '\nPreparing stable source archive...\n'
+
+tar -cf - \
+  --exclude='./.git' \
+  --exclude='./node_modules' \
+  --exclude='./dist' \
+  --exclude='./Binding' \
+  --exclude='./qlite-engineering-starter' \
+  --exclude='*/node_modules' \
+  --exclude='*/.git' \
+  -C "$ROOT" . | tar -xf - -C "$STAGE/$PACKAGE_DIR"
+
+tar -czf "$ARCHIVE" -C "$STAGE" "$PACKAGE_DIR"
 
 sha256sum "$ARCHIVE" > "$CHECKSUM"
+
 printf '\nRelease source archive created:\n  %s\n  %s\n' "$ARCHIVE" "$CHECKSUM"
 printf '\nVerify with:\n  cd %s && sha256sum -c %s\n' "$ROOT" "$CHECKSUM"
